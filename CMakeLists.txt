@@ -9,7 +9,7 @@ function(plug target name code synth source)
     PLUGIN_MANUFACTURER_CODE Dkit PLUGIN_CODE ${code}
     IS_SYNTH ${synth} NEEDS_MIDI_INPUT TRUE)
   juce_generate_juce_header(${target})
-  target_sources(${target} PRIVATE Source/${source})
+  target_sources(${target} PRIVATE ${source})
   target_compile_definitions(${target} PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
   target_link_libraries(${target} PRIVATE juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
 endfunction()
